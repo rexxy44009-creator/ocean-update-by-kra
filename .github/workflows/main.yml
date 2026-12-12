@@ -1,0 +1,55 @@
+name: Build mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # Works both when the whole project is in the repository
+      # and when you only uploaded one file called project.zip.
+      - name: Find the project
+        run: |
+          if [ -f gradlew ]; then
+            echo "Project files are in the repository."
+            echo "PROJECT_DIR=." >> "$GITHUB_ENV"
+          elif [ -f project.zip ]; then
+            echo "Unpacking project.zip"
+            mkdir -p _project
+            unzip -q project.zip -d _project
+            G=$(find _project -name gradlew | head -n 1)
+            if [ -z "$G" ]; then
+              echo "ERROR: project.zip does not contain a gradlew file."
+              exit 1
+            fi
+            echo "PROJECT_DIR=$(dirname "$G")" >> "$GITHUB_ENV"
+          else
+            echo "ERROR: upload project.zip to the repository first."
+            exit 1
+          fi
+
+      - name: Allow gradlew to run
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: chmod +x gradlew
+
+      - name: Build the mod
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: ./gradlew build --no-daemon --stacktrace
+
+      - name: Save the finished mod file
+        uses: actions/upload-artifact@v4
+        with:
+          name: godzilla-mod-jar
+          path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
+          if-no-files-found: error
