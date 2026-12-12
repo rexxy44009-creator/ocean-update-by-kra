@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="marianadepths"
+version="1.0.0"
+displayName="Mariana Depths"
+description='''
+A much deeper ocean for Minecraft 1.20.1.
+
+* Oceans are about 100 blocks deep on average.
+* The Mariana Trench: winding canyons 500 to 600 blocks deep, with a title when you enter.
+* Deep Sea Pressure: the deeper you swim, the more damage you take.
+
+Pick "Deep Ocean (Mariana)" as the World Type when creating a world, or use /mariana enter.
+'''
+
+[[dependencies.marianadepths]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.marianadepths]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

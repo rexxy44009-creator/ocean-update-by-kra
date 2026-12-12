@@ -1,0 +1,16 @@
+{
+  "generator.marianadepths.deep_ocean": "Deep Ocean (Mariana)",
+  "effect.marianadepths.pressure": "Deep Sea Pressure",
+  "death.attack.mariana_pressure": "%1$s was crushed by the pressure of the deep",
+  "msg.marianadepths.trench.title": "MARIANA TRENCH ZONE",
+  "msg.marianadepths.trench.subtitle": "The pressure here is crushing",
+  "msg.marianadepths.trench.leave": "You have left the Mariana Trench Zone",
+  "msg.marianadepths.readout": "Depth: %s m  |  Pressure: %s",
+  "msg.marianadepths.readout.trench": "Mariana Trench Zone  |  Depth: %s m  |  Pressure: %s",
+  "msg.marianadepths.cmd.enter": "Descending into the Deep Ocean...",
+  "msg.marianadepths.cmd.exit": "Back to the surface world.",
+  "msg.marianadepths.cmd.trench": "Teleported above the Mariana Trench at %s, %s. Swim down!",
+  "msg.marianadepths.cmd.no_dimension": "The Deep Ocean dimension is not loaded in this world. Create a new world with World Type: Deep Ocean (Mariana).",
+  "msg.marianadepths.cmd.not_deep": "You are not in a Deep Ocean world. Use /mariana enter first.",
+  "msg.marianadepths.cmd.no_trench": "No deep part of the trench found within 12000 blocks."
+}
